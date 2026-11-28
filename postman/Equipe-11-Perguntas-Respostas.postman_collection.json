@@ -1,0 +1,18 @@
+{
+  "info": {
+    "_postman_id": "d29d14d0-5b44-4ee9-a3d3-111111111111",
+    "name": "Equipe 11 - Jogo de Perguntas e Respostas",
+    "description": "Coleção para testar as operações CRUD da API de perguntas e respostas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key":"baseUrl","value":"http://localhost:3000"},{"key":"id","value":"1"}],
+  "item": [
+    {"name":"Verificar API","request":{"method":"GET","url":"{{baseUrl}}/api"}},
+    {"name":"Listar todas as perguntas","request":{"method":"GET","url":"{{baseUrl}}/api/perguntas"}},
+    {"name":"Pesquisar perguntas","request":{"method":"GET","url":{"raw":"{{baseUrl}}/api/perguntas?busca=História","host":["{{baseUrl}}"],"path":["api","perguntas"],"query":[{"key":"busca","value":"História"}]}}},
+    {"name":"Buscar pergunta por ID","request":{"method":"GET","url":"{{baseUrl}}/api/perguntas/{{id}}"}},
+    {"name":"Cadastrar pergunta","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"categoria\": \"História\",\n  \"pergunta\": \"Quem descobriu o Brasil?\",\n  \"resposta\": \"Pedro Álvares Cabral\",\n  \"dificuldade\": \"fácil\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/perguntas"}},
+    {"name":"Atualizar pergunta","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"categoria\": \"História do Brasil\",\n  \"pergunta\": \"Em que ano ocorreu a chegada dos portugueses ao Brasil?\",\n  \"resposta\": \"1500\",\n  \"dificuldade\": \"intermediário\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/perguntas/{{id}}"}},
+    {"name":"Excluir pergunta","request":{"method":"DELETE","url":"{{baseUrl}}/api/perguntas/{{id}}"}}
+  ]
+}
