@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Perguntas e Respostas</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="marca">?</div><div><p class="eyebrow">EQUIPE 11</p><h1>Jogo de Perguntas e Respostas</h1><p class="sub">Cadastre, encontre e organize suas perguntas.</p></div></header>
+  <main>
+    <section class="painel busca-painel"><div><h2>Pesquisar perguntas</h2><p>Pesquise por categoria, pergunta ou resposta.</p></div><div class="busca"><input id="busca" type="search" placeholder="Ex.: História, Brasil..."><button id="btnBuscar">Pesquisar</button></div></section>
+    <section class="painel"><div class="titulo-form"><div><h2 id="tituloForm">Cadastrar nova pergunta</h2><p>Preencha os campos abaixo.</p></div><span class="tag">CRUD</span></div>
+      <form id="formPergunta"><input type="hidden" id="id"><div class="campo"><label for="categoria">Categoria</label><input id="categoria" required placeholder="Ex.: História, Ciência"></div>
+      <div class="campo"><label for="pergunta">Pergunta</label><textarea id="pergunta" required rows="2" placeholder="Digite a pergunta"></textarea></div>
+      <div class="campo"><label for="resposta">Resposta</label><textarea id="resposta" required rows="2" placeholder="Digite a resposta"></textarea></div>
+      <div class="campo"><label for="dificuldade">Nível de dificuldade</label><select id="dificuldade" required><option value="">Selecione</option><option>fácil</option><option>intermediário</option><option>difícil</option></select></div>
+      <div class="acoes"><button type="submit" id="btnSalvar">Salvar pergunta</button><button type="button" class="secundario oculto" id="btnCancelar">Cancelar edição</button></div></form>
+      <p id="mensagem" role="status"></p>
+    </section>
+    <section class="lista-area"><div class="lista-titulo"><div><h2>Perguntas cadastradas</h2><p id="contador">Carregando...</p></div><button class="secundario" id="btnAtualizar">Atualizar lista</button></div><div id="lista" class="lista"></div></section>
+  </main>
+  <footer>API de Perguntas e Respostas · Projeto acadêmico</footer>
+  <script src="app.js"></script>
+</body></html>
